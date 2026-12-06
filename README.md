@@ -8,7 +8,7 @@
 
 MSc Business Analytics team project (module MI6228, Maynooth University) · Python · XGBoost · SHAP · Gradio
 
-[**Live dashboard**](https://fraud-detection-xgboost.netlify.app/) (its metric table predates the [reconciliation note](#results)) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
+[**Case study**](https://basant-kumar.netlify.app/fraud-detection.html) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
 
 
 ---
@@ -38,7 +38,7 @@ Data cleaning, the baseline model and evaluation were shared team work.
   <img src="docs/images/pipeline.webp" width="100%" alt="Pipeline diagram. Transactions, clean and impute, behavioural features, baseline versus XGBoost, GridSearchCV tuning, hold-out evaluation, SHAP analysis, Gradio demo. Feature engineering, tuning, SHAP and the Gradio demo are highlighted as my contribution.">
 </p>
 
-1. **Data.** 555,719 transactions from a public synthetic Kaggle credit-card dataset, filtered to UK cities, with a 0.4% fraud rate. This is simulated data, not real card-network data.
+1. **Data.** A public synthetic Kaggle credit-card dataset, filtered to UK cities. This is simulated data, not real card-network data. Project materials give different totals for the full dataset, so the total is not stated here until the original notebook is recovered; the hold-out test set below is confirmed by the confusion matrix.
 2. **Preparation.** Raw fields cleaned and missing values imputed.
 3. **Behavioural features.** `amt_diff_from_avg`, `distance_to_merchant_km`, `CNP_proxy` and time-of-day flags. These describe how a transaction differs from normal behaviour, which keeps the model readable for an analyst.
 4. **Models.** A logistic regression baseline and a default XGBoost classifier. The baseline is a standard, interpretable benchmark that XGBoost has to clearly beat.
@@ -64,18 +64,13 @@ Data cleaning, the baseline model and evaluation were shared team work.
 | Fraud cases missed | 585 | 148 |
 | False alerts, of 166,072 legitimate transactions | not published | **11** |
 
-The tuned model caught **437 more** fraud cases than the baseline. The team reported an AUC-ROC of **99.9%** for the tuned model.
+The tuned model caught **437 more** fraud cases than the baseline. The team's presentation also reported an AUC-ROC of 0.999 for the tuned model; that figure is team-reported and has not been checked against an evaluation run.
 
-> **Metric reconciliation.** An earlier version of this README and the dashboard show a precision, recall and F1 table (for example, 81.7% recall and 97.2% precision for the tuned model). Those percentages do not match the published confusion matrix: 496 of 644 is 77.0% recall, and 496 true positives with 11 false positives is 97.8% precision. Until the underlying evaluation is re-run and reconciled, only the confusion-matrix counts above are presented as results.
+> **Metric reconciliation.** Earlier versions of this README and the dashboard showed a precision, recall and F1 table that does not match the published confusion matrix. The original evaluation run has not been recovered, so no percentage metric is presented as a result; only the confusion-matrix counts above are.
 
 ## Explainability
 
-<p align="center">
-  <img src="docs/images/explainability.webp" width="100%" alt="Top three SHAP-ranked features: amount difference from the cardholder average, distance to merchant, card-not-present proxy. A bar chart shows a 3.44 percent fraud rate for card-not-present proxy transactions against 0.02 percent for point-of-sale proxy transactions.">
-</p>
-
-- The three most influential features in the team's SHAP analysis were `amt_diff_from_avg`, `distance_to_merchant_km` and `CNP_proxy`. SHAP values are not published in this repository, so the image shows rank order only.
-- Card-not-present proxy transactions had a **3.44%** fraud rate (n = 29,046), against **0.02%** for point-of-sale proxy transactions (n = 209,593).
+- The three most influential features in the team's SHAP analysis were `amt_diff_from_avg`, `distance_to_merchant_km` and `CNP_proxy`. SHAP values are not published in this repository, so only the rank order is given.
 
 ## Technology
 
@@ -95,13 +90,13 @@ The tuned model caught **437 more** fraud cases than the baseline. The team repo
 - One static decision threshold; it does not adapt by merchant category or in real time.
 - Trained and evaluated on static batch data, with no streaming.
 - The dataset is synthetic and lacks demographics and device or browser metadata.
-- The precision, recall and F1 percentages need to be reconciled with the confusion matrix (see above).
+- Percentage metrics and the card-not-present fraud rates are withheld until the original notebook is recovered: the reported percentages do not reconcile with the counts, and the reported card-not-present sample sizes do not match the dataset or either split.
 
 ## What is in this repository
 
 | File | Contents |
 |---|---|
-| `index.html` | The project dashboard, deployed at [fraud-detection-xgboost.netlify.app](https://fraud-detection-xgboost.netlify.app/) |
+| `index.html` | The project dashboard (single file; the public deployment is being updated to this corrected version) |
 | `docs/images/` | The figures used in this README |
 
 The training notebook and the Gradio app are not published in this repository.
