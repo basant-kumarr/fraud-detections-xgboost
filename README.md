@@ -8,7 +8,7 @@
 
 MSc Business Analytics team project (module MI6228, Maynooth University) · Python · XGBoost · SHAP · Gradio
 
-[**Live dashboard**](https://fraud-detection-xgboost.netlify.app/) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
+[**Case study**](https://basant-kumar.netlify.app/fraud-detection.html) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
 
 
 ---
@@ -96,7 +96,7 @@ The tuned model caught **437 more** fraud cases than the baseline. The team's pr
 
 | File | Contents |
 |---|---|
-| `index.html` | The project dashboard, deployed at [fraud-detection-xgboost.netlify.app](https://fraud-detection-xgboost.netlify.app/) |
+| `index.html` | The project dashboard (single file; the public deployment is being updated to this corrected version) |
 | `docs/images/` | The figures used in this README |
 
 The training notebook and the Gradio app are not published in this repository.
