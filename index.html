@@ -142,10 +142,10 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">Kaggle public dataset, UK-simulated transactions · Logistic Regression baseline → XGBoost (tuned)</div>
-    <h1 class="headline">A tuned XGBoost model detected <em>437 additional</em> fraudulent transactions missed by the baseline — while maintaining 97.2% precision.</h1>
+    <h1 class="headline">A tuned XGBoost model detected <em>437 additional</em> fraudulent transactions missed by the baseline, with 11 false alerts across 166,072 legitimate test transactions.</h1>
     <p class="sub">Out of 644 fraudulent transactions in the test set, a simple Logistic Regression baseline caught
     only 59. A tuned XGBoost classifier — using behaviour-based features like spending anomalies and
-    Card-Not-Present proxies — caught 496, at 97.2% precision.</p>
+    Card-Not-Present proxies — caught 496, with 11 false alerts.</p>
 
     <div class="about-card">
       <div class="w-tag">Purpose</div>
@@ -163,17 +163,17 @@
 
     <div class="about-card" style="border-left-color:#B8860B;background:rgba(184,134,11,0.06);">
       <div class="w-tag" style="color:#B8860B;">Note on the metrics</div>
-      <p>The precision, recall and F1 figures below are reproduced from the project's submitted
-      presentation. They do not reconcile with the confusion matrix on this page: 496 of 644 frauds
-      is 77.0% recall, and 496 true positives against 11 false positives is 97.8% precision. The
-      transaction counts (496 caught of 644, 11 false alerts) are internally consistent and are the
-      figures to rely on. The percentages are left unchanged pending a re-run of the evaluation.</p>
+      <p>The project's submitted presentation reported precision, recall and F1 percentages that do not
+      reconcile with the confusion-matrix counts on this page, and the original evaluation run has not been
+      recovered. Until it is, this page reports only the counts, which are internally consistent
+      (496 + 148 + 11 + 166,061 = 166,716 test transactions). The presentation also reported AUC-ROC values
+      (0.999 for the tuned model); these are team-reported and could not be checked against an evaluation run.</p>
     </div>
 
     <div class="kpi-banner">
-      <div class="kpi-item"><div class="kpi-num">97.2%</div><div class="kpi-text">Precision<br><span style="color:#8B93A3;">tuned XGBoost</span></div></div>
+      <div class="kpi-item"><div class="kpi-num">496</div><div class="kpi-text">of 644 test-set frauds caught<br><span style="color:#8B93A3;">tuned XGBoost</span></div></div>
       <div class="kpi-divider"></div>
-      <div class="kpi-item"><div class="kpi-num" style="font-size:clamp(32px,4.5vw,44px);">99.9%</div><div class="kpi-text">AUC-ROC</div></div>
+      <div class="kpi-item"><div class="kpi-num" style="font-size:clamp(32px,4.5vw,44px);">11</div><div class="kpi-text">false alerts across 166,072 legitimate transactions</div></div>
       <div class="kpi-divider"></div>
       <div class="kpi-item"><div class="kpi-num" style="font-size:clamp(32px,4.5vw,44px);">+437</div><div class="kpi-text">extra fraud cases caught vs. baseline</div></div>
     </div>
@@ -189,10 +189,9 @@
       </div>
     </div>
     <ul class="insights-list">
-      <li><span class="ic">🎯</span><span>Tuning XGBoost lifted precision from <b>93% to 97.2%</b> while raising recall too — a rare win-win, not the usual trade-off.</span></li>
-      <li><span class="ic">📉</span><span>The Logistic Regression baseline missed <b>91% of all fraud</b> in the test set — only 59 of 644 cases caught.</span></li>
-      <li><span class="ic">💳</span><span>Card-Not-Present transactions show a <b>3.44% fraud rate</b> vs 0.02% for Point-of-Sale — over 170x higher risk.</span></li>
-      <li><span class="ic">🕛</span><span>Fraud peaks in the late night hours (11PM–1AM) and concentrates in online/CNP merchant categories.</span></li>
+      <li><span class="ic">🎯</span><span>The tuned XGBoost model caught <b>496 of 644</b> test-set frauds, against 59 for the baseline.</span></li>
+      <li><span class="ic">🛡️</span><span>It raised <b>11 false alerts</b> across 166,072 legitimate test transactions.</span></li>
+      <li><span class="ic">📉</span><span>The Logistic Regression baseline missed <b>585 of 644</b> frauds in the test set.</span></li>
     </ul>
   </div>
 </section>
@@ -211,7 +210,7 @@
     <div class="dotgrid-wrap">
       <div class="dotgrid-card">
         <div class="dotgrid-label">Baseline — Logistic Regression</div>
-        <div class="dotgrid-stat">59 caught <span class="frac">/ 644 (9.2% recall)</span></div>
+        <div class="dotgrid-stat">59 caught <span class="frac">/ 644</span></div>
         <div class="dots" id="dotsBaseline"></div>
         <div class="dotgrid-legend">
           <span><span class="legend-sw" style="background:var(--safe);"></span>Caught</span>
@@ -220,7 +219,7 @@
       </div>
       <div class="dotgrid-card">
         <div class="dotgrid-label">Tuned XGBoost</div>
-        <div class="dotgrid-stat">496 caught <span class="frac">/ 644 (77.0% recall)</span></div>
+        <div class="dotgrid-stat">496 caught <span class="frac">/ 644</span></div>
         <div class="dots" id="dotsTuned"></div>
         <div class="dotgrid-legend">
           <span><span class="legend-sw" style="background:var(--safe);"></span>Caught</span>
@@ -230,11 +229,10 @@
     </div>
 
     <table class="compare">
-      <thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC-ROC</th></tr></thead>
+      <thead><tr><th>Model</th><th>Frauds caught (of 644)</th><th>Frauds missed</th><th>False alerts (of 166,072)</th></tr></thead>
       <tbody>
-        <tr><td>Logistic Regression (baseline)</td><td class="figure">67%</td><td class="figure">9.2%</td><td class="figure">16%</td><td class="figure">91.1%</td></tr>
-        <tr><td>XGBoost (default)</td><td class="figure">93%</td><td class="figure">78.4%</td><td class="figure">85.1%</td><td class="figure">99.2%</td></tr>
-        <tr class="final"><td>XGBoost (tuned, GridSearchCV)</td><td class="figure">97.2%</td><td class="figure">81.7%</td><td class="figure">87.6%</td><td class="figure">99.9%</td></tr>
+        <tr><td>Logistic Regression (baseline)</td><td class="figure">59</td><td class="figure">585</td><td class="figure">not published</td></tr>
+        <tr class="final"><td>XGBoost (tuned, GridSearchCV)</td><td class="figure">496</td><td class="figure">148</td><td class="figure">11</td></tr>
       </tbody>
     </table>
     <p style="font-size:13px;color:var(--slate);margin-top:14px;max-width:640px;line-height:1.6;">Logistic Regression
@@ -254,21 +252,6 @@
       <div style="background:rgba(46,125,99,0.06);padding:14px;text-align:center;"><div style="font-family:'Source Serif 4',serif;font-weight:600;font-size:20px;color:var(--ink);">166,061</div><div style="font-size:10.5px;color:var(--slate);">True Negative</div></div>
     </div>
 
-    <div class="bar-chart-card">
-      <div class="dotgrid-label" style="margin-bottom:14px;">AUC-ROC by model — how tuning improved separability</div>
-      <div class="bar-row">
-        <div class="bar-label">Logistic Regression</div>
-        <div class="bar-track"><div class="bar-fill" style="width:91.1%;background:var(--slate);"><span>91.1%</span></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-label">XGBoost (default)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:99.2%;background:var(--gold);"><span>99.2%</span></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-label">XGBoost (tuned)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:99.9%;background:var(--safe);"><span>99.9%</span></div></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -298,17 +281,6 @@
       <div class="flow-step flow-final">Threshold-optimised classifier</div>
     </div>
 
-    <div class="bar-chart-card">
-      <div class="dotgrid-label" style="margin-bottom:14px;">Fraud rate: Card-Not-Present vs Point-of-Sale (proxy flags)</div>
-      <div class="bar-row">
-        <div class="bar-label">CNP-proxy (n=29,046)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--alert);"><span>3.44%</span></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-label">POS-proxy (n=209,593)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:1.3%;background:var(--safe);min-width:34px;"><span>0.02%</span></div></div>
-      </div>
-    </div>
 
     <div style="margin-top:28px;">
       <div class="dotgrid-label" style="margin-bottom:6px;">Most influential features (SHAP analysis, ranked)</div>
@@ -347,7 +319,7 @@
       <div class="w-tag" style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--alert);margin-bottom:6px;">Why this matters</div>
       <p style="margin:0;font-size:14px;color:var(--ink);line-height:1.6;">A 91%-miss-rate baseline isn't just a bad
       model — at scale, it's the difference between catching fraud and quietly absorbing it. Moving from a model
-      that catches 1 in 10 cases to one that catches 8 in 10, at high precision, is the difference between a fraud
+      that catches fewer than 1 in 10 cases to one that catches more than 3 in 4, with 11 false alerts, is the difference between a fraud
       team drowning in false alarms and one that can actually act on alerts.</p>
     </div>
 
@@ -377,7 +349,7 @@
       <div class="w-tag" style="color:var(--gold);">Operational impact</div>
       <ol class="priority-list">
         <li>Fewer false alerts for investigators to manually review and clear.</li>
-        <li>Detects over eight times as many fraudulent transactions as the baseline, at high precision.</li>
+        <li>Detects over eight times as many fraudulent transactions as the baseline (496 against 59), with 11 false alerts.</li>
         <li>Analyst time redirected toward confirmed high-risk cases instead of false positives.</li>
         <li>A precision-first threshold reduces the risk of incorrectly blocking legitimate customers.</li>
       </ol>
@@ -401,7 +373,7 @@
         <tr><td>My contribution</td><td>Feature engineering, XGBoost tuning, SHAP analysis, Gradio deployment</td></tr>
         <tr><td>Tools</td><td>Python, XGBoost, scikit-learn, SHAP, Gradio</td></tr>
         <tr><td>Data source</td><td>Kaggle public synthetic dataset (UK-simulated transactions)</td></tr>
-        <tr><td>Dataset size</td><td>555,719 transactions (0.4% fraud rate)</td></tr>
+        <tr><td>Test set</td><td>166,716 transactions, 644 of them fraud (0.4%)</td></tr>
       </tbody>
     </table>
   </div>
