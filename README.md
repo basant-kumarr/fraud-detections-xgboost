@@ -8,7 +8,7 @@
 
 MSc Business Analytics team project (module MI6228, Maynooth University) · Python · XGBoost · SHAP · Gradio
 
-[**Live dashboard**](https://fraud-detection-xgboost.netlify.app/) (its metric table predates the [reconciliation note](#results)) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
+[**Live dashboard**](https://fraud-detection-xgboost.netlify.app/) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
 
 
 ---
@@ -38,7 +38,7 @@ Data cleaning, the baseline model and evaluation were shared team work.
   <img src="docs/images/pipeline.webp" width="100%" alt="Pipeline diagram. Transactions, clean and impute, behavioural features, baseline versus XGBoost, GridSearchCV tuning, hold-out evaluation, SHAP analysis, Gradio demo. Feature engineering, tuning, SHAP and the Gradio demo are highlighted as my contribution.">
 </p>
 
-1. **Data.** A public synthetic Kaggle credit-card dataset, filtered to UK cities. This is simulated data, not real card-network data. Project materials state the total size differently (555,719 transactions in an earlier version of this README, 111,144 in the team slides), so the total is unconfirmed until the original notebook is recovered; the hold-out test set below is confirmed by the confusion matrix.
+1. **Data.** A public synthetic Kaggle credit-card dataset, filtered to UK cities. This is simulated data, not real card-network data. Project materials give different totals for the full dataset, so the total is not stated here until the original notebook is recovered; the hold-out test set below is confirmed by the confusion matrix.
 2. **Preparation.** Raw fields cleaned and missing values imputed.
 3. **Behavioural features.** `amt_diff_from_avg`, `distance_to_merchant_km`, `CNP_proxy` and time-of-day flags. These describe how a transaction differs from normal behaviour, which keeps the model readable for an analyst.
 4. **Models.** A logistic regression baseline and a default XGBoost classifier. The baseline is a standard, interpretable benchmark that XGBoost has to clearly beat.
@@ -66,7 +66,7 @@ Data cleaning, the baseline model and evaluation were shared team work.
 
 The tuned model caught **437 more** fraud cases than the baseline. The team's presentation also reported an AUC-ROC of 0.999 for the tuned model; that figure is team-reported and has not been checked against an evaluation run.
 
-> **Metric reconciliation.** An earlier version of this README and the dashboard show a precision, recall and F1 table (for example, 81.7% recall and 97.2% precision for the tuned model). Those percentages do not match the published confusion matrix: 496 of 644 is 77.0% recall, and 496 true positives with 11 false positives is 97.8% precision. The original evaluation run has not been recovered, so no percentage metric is presented as a result; only the confusion-matrix counts above are.
+> **Metric reconciliation.** Earlier versions of this README and the dashboard showed a precision, recall and F1 table that does not match the published confusion matrix. The original evaluation run has not been recovered, so no percentage metric is presented as a result; only the confusion-matrix counts above are.
 
 ## Explainability
 
