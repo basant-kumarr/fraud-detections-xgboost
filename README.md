@@ -1,12 +1,14 @@
 # Fraud Detection: an explainable XGBoost classifier
 
 <p align="center">
-  <img src="docs/images/hero.webp" width="100%" alt="Fraud Detection: explainable XGBoost classifier. The tuned model caught 496 of 644 fraud cases against 59 for the baseline, with 11 false alerts across 166,072 legitimate test transactions. Artwork from the portfolio, a concept illustration.">
+  <img src="docs/images/hero.webp" width="100%" alt="Fraud Detection: explainable XGBoost classifier. On a synthetic test set, the tuned model detected 496 of 644 fraudulent transactions against 59 for the baseline, with 11 false positives across 166,072 legitimate test transactions. Artwork from the portfolio, a concept illustration.">
 </p>
 
-**Catching the fraud a baseline misses, and showing an analyst why each transaction was flagged.**
+**Detecting synthetic fraud cases a baseline misses, and showing an analyst why each transaction was flagged.**
 
 MSc Business Analytics team project (module MI6228, Maynooth University) · Python · XGBoost · SHAP · Gradio
+
+**Live dashboard:** [basant-kumarr.github.io/fraud-detections-xgboost](https://basant-kumarr.github.io/fraud-detections-xgboost/) (GitHub Pages, published from `main`)
 
 [**Case study**](https://basant-kumar.netlify.app/fraud-detection.html) · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub profile](https://github.com/basant-kumarr)
 
@@ -15,7 +17,7 @@ MSc Business Analytics team project (module MI6228, Maynooth University) · Pyth
 
 ## The problem
 
-Card fraud is rare: 0.4% of transactions in this dataset. A model can look accurate while missing most fraud, and a model that flags too much buries investigators in false alerts. A fraud operations team needs a model that catches more fraud, keeps false alerts low, and can explain each decision.
+Card fraud is rare: 0.4% of transactions in this synthetic dataset. A model can look accurate while missing most fraud, and a model that flags too much overwhelms investigators with false positives. A fraud operations team needs a model that detects more fraud, keeps false positives low, and can explain each decision. This academic project explores that problem on simulated data; it does not demonstrate performance on real card transactions or any commercial outcome.
 
 ## Objective
 
@@ -28,7 +30,7 @@ Team project (Group 6B: Karishma Yadav, Aadhish, Abhinand, Basant Kumar, Sreejit
 - **Feature engineering:** behavioural features such as spend deviation from the cardholder's average, distance to merchant and a card-not-present proxy.
 - **XGBoost tuning:** GridSearchCV and a precision-first decision threshold of 0.7.
 - **SHAP analysis:** explaining which features drive predictions.
-- **Gradio deployment:** an interactive demo of the tuned model.
+- **Gradio demo:** an interactive demo of the tuned model (not a production deployment).
 
 Data cleaning, the baseline model and evaluation were shared team work.
 
@@ -49,22 +51,24 @@ Data cleaning, the baseline model and evaluation were shared team work.
 ## Results
 
 <p align="center">
-  <img src="docs/images/results.webp" width="100%" alt="Results. Bars show 59 of 644 fraud cases caught by logistic regression and 496 of 644 by tuned XGBoost. Confusion matrix for tuned XGBoost: 496 true positives, 148 false negatives, 11 false positives, 166,061 true negatives.">
+  <img src="docs/images/results.webp" width="100%" alt="Results on the synthetic test set. Bars show 59 of 644 fraudulent transactions detected by logistic regression and 496 of 644 by tuned XGBoost. Confusion matrix for tuned XGBoost: 496 true positives, 148 false negatives, 11 false positives, 166,061 true negatives.">
 </p>
 
-**From the live dashboard:** each square is one of the 644 fraud cases in the test set, green when the model caught it.
+**From the [live dashboard](https://basant-kumarr.github.io/fraud-detections-xgboost/):** each square is one of the 644 synthetic fraud cases in the test set, green when the model detected it.
 
 <p align="center">
-  <img src="docs/images/fraud-dashboard.webp" width="100%" alt="Screenshot of the project dashboard: two grids of 644 squares, one per fraud case in the test set. The logistic regression grid has 59 green squares for caught cases; the tuned XGBoost grid has 496.">
+  <img src="docs/images/fraud-dashboard.webp" width="100%" alt="Screenshot of the project dashboard: two grids of 644 squares, one per fraud case in the test set. The logistic regression grid has 59 green squares for detected cases; the tuned XGBoost grid has 496.">
 </p>
 
 | On the hold-out set (n = 166,716) | Logistic regression baseline | Tuned XGBoost |
 |---|---|---|
-| Fraud cases caught, of 644 | 59 | **496** |
-| Fraud cases missed | 585 | 148 |
-| False alerts, of 166,072 legitimate transactions | not published | **11** |
+| Synthetic fraud cases detected (true positives), of 644 | 59 | **496** |
+| Synthetic fraud cases missed (false negatives) | 585 | 148 |
+| False positives, of 166,072 legitimate transactions | not published | **11** |
 
-The tuned model caught **437 more** fraud cases than the baseline. The team's presentation also reported an AUC-ROC of 0.999 for the tuned model; that figure is team-reported and has not been checked against an evaluation run.
+On this synthetic test set, the tuned model detected **437 more** fraud cases than the baseline. The team's presentation also reported an AUC-ROC of 0.999 for the tuned model; that figure is team-reported and has not been checked against an evaluation run.
+
+> **Synthetic data, not real-world fraud.** Every count above refers to labelled fraudulent transactions in a public simulated dataset. The counts compare the two models on that data; they are not detection rates on real card traffic, and they do not represent savings, losses prevented or any other business outcome.
 
 > **Metric reconciliation.** Earlier versions of this README and the dashboard showed a precision, recall and F1 table that does not match the published confusion matrix. The original evaluation run has not been recovered, so no percentage metric is presented as a result; only the confusion-matrix counts above are.
 
@@ -90,13 +94,14 @@ The tuned model caught **437 more** fraud cases than the baseline. The team's pr
 - One static decision threshold; it does not adapt by merchant category or in real time.
 - Trained and evaluated on static batch data, with no streaming.
 - The dataset is synthetic and lacks demographics and device or browser metadata.
+- Not validated on real transactions; no production deployment or commercial outcome is claimed.
 - Percentage metrics and the card-not-present fraud rates are withheld until the original notebook is recovered: the reported percentages do not reconcile with the counts, and the reported card-not-present sample sizes do not match the dataset or either split.
 
 ## What is in this repository
 
 | File | Contents |
 |---|---|
-| `index.html` | The project dashboard (single file; the public deployment is being updated to this corrected version) |
+| `index.html` | The project dashboard (single file), published on [GitHub Pages](https://basant-kumarr.github.io/fraud-detections-xgboost/) |
 | `docs/images/` | The figures used in this README |
 
 The training notebook and the Gradio app are not published in this repository.
